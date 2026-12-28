@@ -7,3 +7,4 @@ colorama
 pyinstaller
 pyside6
 pyqtgraph
+plotly

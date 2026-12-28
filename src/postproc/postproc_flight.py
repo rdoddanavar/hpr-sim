@@ -32,17 +32,17 @@ def plot_pdf(outputPath: pathlib.Path, events: bool=True) -> None:
             if events:
 
                 # Mark event: Rail Exit
-                iRailExit = np.argmax(run["data"]["flagRailExit"])
+                iRailExit = np.argmax(run["data"]["eventRailExit"])
                 tRailExit = run["data"]["time"][iRailExit]
                 hRailExit = ax.axvline(tRailExit, color="magenta", linestyle="-", linewidth=1.0, label="Rail Exit")
 
                 # Mark event: Burnout
-                iBurnout = np.argmax(run["data"]["flagBurnout"])
+                iBurnout = np.argmax(run["data"]["eventBurnout"])
                 tBurnout = run["data"]["time"][iBurnout]
                 hBurnout = ax.axvline(tBurnout, color="red", linestyle="-", linewidth=1.0, label="Burnout")
 
                 # Mark event: Apogee
-                iApogee = np.argmax(run["data"]["flagApogee"])
+                iApogee = np.argmax(run["data"]["eventApogee"])
                 tApogee = run["data"]["time"][iApogee]
                 hApogee = ax.axvline(tApogee, color="green", linestyle="-", linewidth=1.0, label="Apogee")
 

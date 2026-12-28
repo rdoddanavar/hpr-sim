@@ -125,7 +125,7 @@ void Aerodynamics::update()
 
     std::vector<double> indData = {mach_, alphaT_};
 
-    if (*state->at("flagBurnout"))
+    if (*state->at("eventBurnout"))
     {
         dragCoeff_ = cdPowerOffInterp_.update(indData);
         liftCoeff_ = clPowerOffInterp_.update(indData);

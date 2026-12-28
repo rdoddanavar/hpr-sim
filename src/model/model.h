@@ -119,7 +119,7 @@ class Engine : public Model
         // State variables
         double thrust_ {0.0};
         double massEng_ {0.0};
-        double flagBurnout_ {0.0};
+        double eventBurnout_ {0.0};
 
         // Miscellaneous
         double timeMax_ {0.0};
@@ -183,7 +183,7 @@ class Geodetic : public Model
         double altitudeGP;  // [m]
         double gravity;     // [m/s^2]
         double gravity0;    // [m/s^2]
-        double flagApogee_; // [-]
+        double eventApogee_; // [-]
 
         // Miscellaneous
         double a2;           // [m^2]
@@ -316,7 +316,7 @@ class EOM : public Model
 
         double railLength_;
         double railPosInit_;
-        double flagRailExit_ {0.0};
+        double eventRailExit_ {0.0};
 
 };
 

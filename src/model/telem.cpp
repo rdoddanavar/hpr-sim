@@ -440,9 +440,9 @@ std::vector<std::string> Telem::telemFields_ =
     "phi"            ,
     "theta"          ,
     "psi"            ,
-    "flagBurnout"    ,
-    "flagRailExit"   ,
-    "flagApogee"     ,
+    "eventBurnout"   ,
+    "eventRailExit"  ,
+    "eventApogee"    ,
 };
 
 //----------------------------------------------------------------------------//

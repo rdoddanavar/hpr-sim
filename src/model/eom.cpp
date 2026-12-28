@@ -51,7 +51,7 @@ void EOM::init(double launchAz, double launchEl, double railLength)
     Eigen::Vector3d linPosB = {railPosInit_, 0.0, 0.0};
     linPosE = quat.conjugate() * linPosB;
 
-    flagRailExit_ = false;
+    eventRailExit_ = false;
 
     isInit_ = true;
 
@@ -112,7 +112,7 @@ void EOM::set_state_fields()
     state->emplace("q2"      , &quat.y()  );
     state->emplace("q3"      , &quat.z()  );
 
-    state->emplace("flagRailExit", &flagRailExit_);
+    state->emplace("eventRailExit", &eventRailExit_);
 
 }
 
@@ -152,7 +152,7 @@ void EOM::update()
 
     // Assess and apply launch rail constraints
 
-    if (!flagRailExit_)
+    if (!eventRailExit_)
     {
 
         Eigen::Vector3d linPosB = quat*linPosE;
@@ -160,7 +160,7 @@ void EOM::update()
         if ((linPosB(0) - railPosInit_) >= railLength_)
         {
             // Assumes motion is constrained by rail until entire body exits
-            flagRailExit_ = true;
+            eventRailExit_ = true;
         }
         else
         {

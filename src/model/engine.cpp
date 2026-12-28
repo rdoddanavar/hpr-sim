@@ -38,7 +38,7 @@ void Engine::set_state_fields()
 
     state->emplace("thrust" , &thrust_);
     state->emplace("massEng", &massEng_);
-    state->emplace("flagBurnout", &flagBurnout_);
+    state->emplace("eventBurnout", &eventBurnout_);
 
 }
 
@@ -51,7 +51,7 @@ void Engine::update()
 
     double time = *state->at("time");
 
-    if (!flagBurnout_)
+    if (!eventBurnout_)
     {
 
         thrust_  = thrustInterp_.update(time);
@@ -59,7 +59,7 @@ void Engine::update()
 
         if (time >= timeMax_)
         {
-            flagBurnout_ = 1.0;
+            eventBurnout_ = 1.0;
         }
 
     }
